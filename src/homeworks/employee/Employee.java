@@ -17,6 +17,7 @@ public class Employee {
 
     public Employee() {
     }
+
     public Employee(String name, String surname, String employeeID,
                     double salary, Company company, String position,
                     Department department) {

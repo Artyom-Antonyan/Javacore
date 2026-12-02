@@ -1,8 +1,8 @@
 package homeworks.employee.exception;
 
-public class CompanyNotFoundException  extends Exception{
+public class CompanyNotFoundException extends Exception {
 
-    public CompanyNotFoundException(String message){
+    public CompanyNotFoundException(String message) {
         super(message);
     }
 }

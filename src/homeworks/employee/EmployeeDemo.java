@@ -1,5 +1,6 @@
 package homeworks.employee;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 import homeworks.employee.exception.CompanyNotFoundException;
@@ -48,8 +49,18 @@ public class EmployeeDemo {
             System.out.println("=========================================");
 
             System.out.print("Choose command: ");
-            int command = scanner.nextInt();
-            scanner.nextLine();
+
+            int command;
+
+            try {
+                command = scanner.nextInt();
+                scanner.nextLine();
+
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid command! Please enter a number.");
+                scanner.nextLine();
+                continue;
+            }
 
             switch (command) {
 
@@ -104,10 +115,10 @@ public class EmployeeDemo {
                     changeEmployeeStatus();
                     break;
                 case 12:
-                   searchEmployeesByStatus();
+                    searchEmployeesByStatus();
                     break;
                 case 13:
-                   searchEmployeesByDepartment();
+                    searchEmployeesByDepartment();
                     break;
                 case 14:
                     changeEmployeeSalary();
@@ -116,7 +127,7 @@ public class EmployeeDemo {
                     printAvailableStatuses();
                     break;
                 case 16:
-                   printAvailableDepartments();
+                    printAvailableDepartments();
                     break;
 
                 default:
@@ -156,10 +167,19 @@ public class EmployeeDemo {
 
         System.out.print("Enter employee ID: ");
         String id = scanner.nextLine();
-
         System.out.print("Enter employee salary: ");
-        double salary = scanner.nextDouble();
-        scanner.nextLine();
+
+        double salary;
+
+        try {
+            salary = scanner.nextDouble();
+            scanner.nextLine();
+
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid salary! Please enter a number.");
+            scanner.nextLine();
+            return;
+        }
 
         System.out.print("Enter employee position: ");
         String position = scanner.nextLine();
@@ -167,24 +187,21 @@ public class EmployeeDemo {
         System.out.print("Enter company ID: ");
         String companyId = scanner.nextLine();
 
-
-
-
         Department department = inputDepartment();
 
-        Company company = companyStorage.getById(companyId);
-
-        if (company == null) {
-            System.out.println("Company not found! Please add company first.");
-            return;
-        }
         try {
+            Company company = companyStorage.searchCompanyById(companyId);
+
             Employee employee = new Employee(
                     name, surname, id, salary, company, position, department
             );
 
             employeeStorage.add(employee);
+
             System.out.println("Employee successfully added!");
+
+        } catch (CompanyNotFoundException e) {
+            System.out.println("Error: " + e.getMessage());
 
         } catch (InvalidSalaryException e) {
             System.out.println("Error: " + e.getMessage());
@@ -209,6 +226,7 @@ public class EmployeeDemo {
             System.out.println("Error: " + e.getMessage());
         }
     }
+
     private static void searchCompany() {
 
         System.out.print("Enter company ID: ");
@@ -274,6 +292,7 @@ public class EmployeeDemo {
         System.out.println("Company information:");
         System.out.println(employee.getCompany());
     }
+
     private static void changeEmployeeStatus() {
 
         System.out.print("Enter employee ID: ");
@@ -319,6 +338,7 @@ public class EmployeeDemo {
             System.out.println("Invalid status!");
         }
     }
+
     private static void searchEmployeesByDepartment() {
 
         System.out.println("Enter department:");
@@ -381,6 +401,7 @@ public class EmployeeDemo {
             System.out.println(department);
         }
     }
+
     private static Department inputDepartment() {
 
         while (true) {

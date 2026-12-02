@@ -5,19 +5,19 @@ import homeworks.employee.exception.EmployeeNotFoundException;
 
 import java.util.Arrays;
 
-public class EmployeeStorage  {
+public class EmployeeStorage {
 
     private Employee[] employees = new Employee[10];
     private int size = 0;
 
-    public void add(Employee employee)
-            throws DuplicateEmployeeException {
+    public void add(Employee employee) throws DuplicateEmployeeException {
 
-        if (getById(employee.getEmployeeID()) != null) {
-            throw new DuplicateEmployeeException(
-                    "Employee with ID " +
-                            employee.getEmployeeID() + " already exists."
-            );
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getEmployeeID().equals(employee.getEmployeeID())) {
+                throw new DuplicateEmployeeException(
+                        "Employee with ID " + employee.getEmployeeID() + " already exists."
+                );
+            }
         }
 
         if (size == employees.length) {
@@ -73,6 +73,7 @@ public class EmployeeStorage  {
             System.out.println("Employees not found!");
         }
     }
+
     public Employee searchEmployeeById(String id)
             throws EmployeeNotFoundException {
 
@@ -86,6 +87,7 @@ public class EmployeeStorage  {
                 "Employee with ID " + id + " not found."
         );
     }
+
     public void searchEmployeeByStatus(EmployeeStatus status) {
 
         boolean found = false;
@@ -112,6 +114,7 @@ public class EmployeeStorage  {
             System.out.println("No employees found with status " + status + ".");
         }
     }
+
     public void searchByDepartment(Department department) {
 
         boolean found = false;
