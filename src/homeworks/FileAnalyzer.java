@@ -1,8 +1,11 @@
 package homeworks;
 
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class FileAnalyzer {
 
@@ -124,6 +127,50 @@ public class FileAnalyzer {
 
         return longestLine;
     }
+
+
+    public int countSentences(String path) throws IOException {
+        String text = readFile(path);
+
+        if (text.isEmpty()) {
+            return 0;
+        }
+
+        String[] sentences = text.trim().split("[.!?]+");
+
+        return sentences.length;
+    }
+
+    public String replaceWord(String path, String oldWord, String newWord) throws IOException {
+        String text = readFile(path);
+
+        return text.replaceAll("\\b" + Pattern.quote(oldWord) + "\\b",
+                Matcher.quoteReplacement(newWord));
+    }
+
+
+    public void writeAnalysisToFile(String path, String outputPath) throws IOException {
+
+        int words = countWords(path);
+        int characters = countCharacters(path);
+        int lines = countLines(path);
+
+        String longestWord = findLongestWord(path);
+        String longestLine = findLongestLine(path);
+
+        try (FileWriter writer = new FileWriter(outputPath)) {
+
+            writer.write("File Analysis Report\n\n");
+
+            writer.write("Total words: " + words + "\n");
+            writer.write("Total characters: " + characters + "\n");
+            writer.write("Total lines: " + lines + "\n");
+
+            writer.write("Longest word: " + longestWord + "\n");
+            writer.write("Longest line: " + longestLine + "\n");
+        }
+    }
+
 }
 
 

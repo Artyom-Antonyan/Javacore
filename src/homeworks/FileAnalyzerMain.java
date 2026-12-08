@@ -35,6 +35,17 @@ public class FileAnalyzerMain {
             String longestLine = analyzer.findLongestLine(path);
             System.out.println("Longest line: " + longestLine);
 
+            int  Sentences = analyzer.countSentences(path);
+            System.out.println("Sentences: " + Sentences);
+
+
+
+            String result = analyzer.replaceWord("C:\\Users\\Admin\\IdeaProjects\\Javacore\\src\\homeworks\\sample.txt", "Java", "Python");
+            System.out.println(result);
+
+            analyzer.writeAnalysisToFile("C:\\Users\\Admin\\IdeaProjects\\Javacore\\src\\homeworks\\sample.txt", "report.txt");
+            System.out.println("Analysis report successfully created!");
+
         } catch (IOException e) {
             System.out.println("Error reading file: " + e.getMessage());
         }
